@@ -1,6 +1,13 @@
 import { ThemeColor } from "vscode";
 import type { QuarkReport } from "../tools/quark-engine";
 
+function escapeHtmlText(text: string): string {
+    return text
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;");
+}
+
 /**
  * Generate Html content for quark summary report.
  * @param report The data of quark report.
@@ -13,8 +20,8 @@ export function quarkSummaryReportHTML(report: QuarkReport): string {
         const crimeObj = report[key];
         allCrimesHTML += `
         <tr class="row100 body" onclick="a(this.id)" id="${key}">
-            <td class="cell100 column1">${crimeObj["crime"]}</td>
-            <td class="cell100 column2">${crimeObj["confidence"]}</td>
+            <td class="cell100 column1">${escapeHtmlText(crimeObj["crime"])}</td>
+            <td class="cell100 column2">${escapeHtmlText(crimeObj["confidence"])}</td>
         </tr>`;
 
         for (const pkey in report[key]["api_call"]) {
@@ -22,12 +29,12 @@ export function quarkSummaryReportHTML(report: QuarkReport): string {
             allCrimesHTML += `
             <tr onclick="navigate(this.id, '${key}')" id="${pkey}" style="display: none;">
                 <td class="sub">
-                <p>Class : ${parentFunc[pkey]["function"]["class"]}</p>
-                <p>Method : ${parentFunc[pkey]["function"]["method"]}</p>
+                <p>Class : ${escapeHtmlText(parentFunc[pkey]["function"]["class"])}</p>
+                <p>Method : ${escapeHtmlText(parentFunc[pkey]["function"]["method"])}</p>
 
                 <div class="api">
-                    <p>API 1: <a>${parentFunc[pkey]["apis"][0]}</a></p>
-                    <p>API 2: <a>${parentFunc[pkey]["apis"][1]}</a></p>
+                    <p>API 1: <a>${escapeHtmlText(String(parentFunc[pkey]["apis"][0]))}</a></p>
+                    <p>API 2: <a>${escapeHtmlText(String(parentFunc[pkey]["apis"][1]))}</a></p>
                 </div>
 
                 </td>
